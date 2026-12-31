@@ -49,3 +49,9 @@ Edit src/template.html or src/build.py and regenerate the demo. Node.js 20+ is o
 
 Romina Shokouhyniaky
 
+
+## Copyright
+
+Copyright © 2026 Romina Shokouhyniaky. All rights reserved.
+
+[Scope and third-party materials](COPYRIGHT.md)
