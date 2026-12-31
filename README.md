@@ -2,6 +2,8 @@
 
 An offline retail dashboard for exploring sales, repeat purchases and customer segments. Python builds a single HTML file with interactive month and segment filters, monthly sales bars and a CSV export.
 
+![Customer intelligence dashboard with synthetic data](preview.png)
+
 ## Explore the demo
 
 Download the repository via **Code → Download ZIP**, extract it and open [index.html](index.html) in a browser. The demo contains 1,600 synthetic customers. Select a segment and compare its monthly sales, order volume and average order value. Export CSV downloads the filtered month-by-segment rows.
@@ -46,3 +48,4 @@ Edit src/template.html or src/build.py and regenerate the demo. Node.js 20+ is o
 ## Author
 
 Romina Shokouhyniaky
+

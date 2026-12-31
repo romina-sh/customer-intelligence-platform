@@ -1,16 +1,50 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customer intelligence | Retail</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:4vw;background:#f4f5ef;color:#143931;font:15px Arial,sans-serif}header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-h1{font:normal clamp(32px,5vw,58px) Georgia;margin:30px 0 8px;letter-spacing:-1.6px}h2{font-size:18px;margin:0 0 18px}p,small,footer{color:#536961;line-height:1.55}header{font-weight:bold;letter-spacing:2px;font-size:12px;border-bottom:1px solid #ccd7cb;padding-bottom:18px}
-select,button{padding:10px;border:1px solid #ccd7cb;border-radius:8px;background:white;color:inherit;font:inherit}button{background:#154c40;color:white;cursor:pointer}nav{justify-content:flex-start;margin:28px 0 16px}article{padding:22px;background:white;border-radius:14px;border:1px solid #dfe4da;overflow:auto;margin-bottom:16px}section article{flex:1;min-width:175px}section article:first-child{background:#154c40;color:#efffd9}strong{display:block;font:normal 32px Georgia;margin-top:12px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:14px 8px;border-top:1px solid #e4e9e3}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#536961}
-#chart{display:flex;gap:8px;min-width:550px;align-items:end;height:232px}.col{flex:1;text-align:center;font-size:12px}.bar{background:#36846c;margin:8px auto;border-radius:5px 5px 0 0;max-width:65px}.col:hover .bar{background:#dd8735}i{display:inline-block;background:#c1e49a;height:9px;border-radius:5px;margin-right:8px}footer{font-size:13px}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1300px;padding:0 4vw 45px;background:#f5f6fb;color:#192342;font:14px 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.line,.legend{display:flex;align-items:center;gap:12px}
+header{height:74px;border-bottom:1px solid #dfe3ef;font-weight:700;font-size:17px}
+#status{margin-left:auto;background:#e6e9fc;color:#5144b8;font-size:10px;letter-spacing:1px;padding:8px 13px;border-radius:20px}
+h1{font-size:clamp(28px,3vw,40px);letter-spacing:-1.6px;margin:0}
+h2{font-size:18px;letter-spacing:-.4px;margin:0}
+p,footer,small,label,th{color:#606b84}
+p{margin:6px 0 0}.line{justify-content:space-between;margin:30px 0 22px;flex-wrap:wrap}
+select,button{font:inherit;border:1px solid #dce0ee;border-radius:10px;padding:11px 14px;background:white;color:#192342;cursor:pointer}
+button{color:white;background:#5547d9;border:0;font-weight:600;box-shadow:0 4px 10px #4334ad25}
+button:hover{background:#392bab}select:hover{border-color:#5547d9}
+nav{flex-wrap:wrap;margin-bottom:20px}label{font-size:13px;font-weight:600}select{margin-left:7px}
+section,main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px}
+main{grid-template-columns:minmax(0,2fr) minmax(295px,1fr)}
+article{background:white;border:1px solid #e6e8f1;border-radius:18px;padding:24px;min-width:0;box-shadow:0 3px 8px #2c315405;overflow:auto}
+section article{position:relative;font-weight:600;color:#626e89}
+section article:first-child{background:linear-gradient(115deg,#493cc8,#7866f1);border-color:transparent;color:#f5f4ff}
+strong{display:block;color:#182344;font-size:clamp(22px,2.4vw,34px);letter-spacing:-1px;margin:8px 0 0}
+article:first-child strong{color:white}
+.spark{position:absolute;right:18px;top:21px;width:25%;height:28px}
+#chart{display:flex;align-items:end;gap:5px;height:265px;background:repeating-linear-gradient(to top,transparent 0 47px,#edf0f7 47px 48px);background-position:0 -22px}
+.col{min-width:44px;flex:1;text-align:center;color:#65718b;font-size:11px}
+.bar{margin:7px auto;max-width:38px;width:76%;border-radius:7px 7px 2px 2px;background:linear-gradient(#978cfb,#c9c4ff)}
+.peak,.col:hover .bar,.col:focus .bar{background:#5547d9}
+.scroll{overflow:auto}
+#ring{margin:15px auto;display:grid;place-items:center;width:144px;height:144px;border-radius:50%}
+#ring div{width:106px;height:106px;display:grid;align-content:center;text-align:center;border-radius:50%;background:white;font-weight:700;font-size:22px}
+#ring small{font-size:12px;font-weight:400}
+.legend{margin-top:7px;font-size:13px}.legend b{margin-left:auto}
+em{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;margin-top:18px}
+td,th{text-align:right;padding:15px 12px;border-bottom:1px solid #eef0f6}th{background:#f6f7fc;font-size:12px}
+td:first-child,th:first-child{text-align:left}tr:hover{background:#fafaff}
+i{display:inline-block;height:7px;border-radius:6px;margin-right:10px}footer{margin-top:18px;line-height:1.75;font-size:13px}summary{cursor:pointer;color:#5045be}
+@media(max-width:900px){main{grid-template-columns:1fr}article{padding:18px}.spark{display:none}section{gap:8px}}
+@media(max-width:680px){section{grid-template-columns:1fr 1fr}section article:first-child{grid-column:span 2}.spark{display:block;width:19%;right:10px;top:10px;height:16px}section article{padding:16px;font-size:12px}nav{display:grid;grid-template-columns:1fr 1fr}select{display:block;margin:5px 0 0;width:100%}label:last-child{grid-column:span 2}header{height:62px;font-size:14px}#status{font-size:9px;padding:6px 8px}.line{margin:20px 0}strong{font-size:21px}}
 </style>
-<header>◒ &nbsp; RETAIL ANALYTICS <span id="status"></span></header>
-<h1>Customer intelligence</h1><p id="subtitle"></p>
-<nav><label>From <select id="start"></select></label><label>Through <select id="end"></select></label><label>Segment <select id="group"></select></label><button id="export">Export CSV ↓</button></nav>
+<header><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5547d9"/><path d="M8 23V16M16 23V8M24 23V12" stroke="white" stroke-width="4" stroke-linecap="round"/></svg> Retail Analytics <span id="status"></span></header>
+<div class="line"><div><h1>Customer intelligence</h1><p id="subtitle"></p></div><button id="export">↓ &nbsp; Export CSV</button></div>
+<nav><label>From <select id="start"></select></label><label>Through <select id="end"></select></label><label>Segment <select id="group"></select></label></nav>
 <section id="cards"></section>
-<article><h2>Monthly sales · GBP</h2><div id="chart"></div></article>
+<main><article><h2>Monthly sales</h2><p id="peak"></p><div class="scroll"><div id="chart"></div></div></article>
+<article><h2>Customer mix</h2><div id="ring"></div><div id="legend"></div></article></main>
 <article><h2>Segment performance</h2><table><thead><tr><th>Segment</th><th>Customers¹</th><th>Orders</th><th>Sales</th><th>Sales share</th></tr></thead><tbody id="body"></tbody></table></article>
 <footer>¹ Customer counts reflect the full snapshot. Filters change orders and sales for these fixed groups. Sales exclude returns. Monthly bars show exact amounts on hover.<details><summary>How are segments assigned?</summary>Over 90 days since last purchase: At risk with 3+ orders, otherwise Dormant. Within 90 days: Champions with 5+ orders and £1,000+ spend, Returning with 2+ orders otherwise, or One order.</details><p>Author · Romina Shokouhyniaky</p></footer>
 <script>
@@ -18,7 +52,8 @@ const data={"end": "2025-12-31", "excluded": 0, "counts": {"Dormant": 551, "Cham
 const get=id=>document.getElementById(id);
 const money=n=>n.toLocaleString('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2});
 const months=[...new Set(data.rows.map(r=>r.month))];
-const options=values=>values.map(v=>'<option>'+v+'</option>').join('');
+const month=m=>new Date(m+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const options=values=>values.map(v=>'<option value="'+v+'">'+(months.includes(v)?month(v):v)+'</option>').join('');
 get('status').textContent=data.demo?'SYNTHETIC DEMO':'LOCAL DATA';
 get('subtitle').textContent='RFM snapshot · '+data.end+'   /   '+data.excluded+' excluded transaction rows';
 get('start').innerHTML=get('end').innerHTML=options(months);
@@ -32,12 +67,35 @@ function render(event){
  rows=data.rows.filter(r=>selected.includes(r.month)&&names.includes(r.segment));
  const sum=(arr,key)=>arr.reduce((v,r)=>v+r[key],0);
  const total=sum(rows,'sales'),orders=sum(rows,'orders');
- get('cards').innerHTML=[['Gross sales',money(total)],['Orders',orders.toLocaleString()],['Average order',orders?money(total/orders):'—']].map(([k,v])=>'<article>'+k+'<strong>'+v+'</strong></article>').join('');
- const values=selected.map(m=>sum(rows.filter(r=>r.month===m),'sales'));
- get('chart').innerHTML=values.map((v,j)=>'<div class="col" title="'+money(v)+'">'+Intl.NumberFormat('en',{notation:'compact'}).format(v)+'<div class="bar" style="height:'+175*v/Math.max(1,...values)+'px"></div>'+selected[j]+'</div>').join('');
+
+ const colors={'Champions':'#5547d9','Returning':'#139d91','At risk':'#f1a344','Dormant':'#9aa7c6','One order':'#e56d8e'};
+ const counts=names.reduce((a,s)=>a+data.counts[s],0);
+ let offset=0;
+ const slices=names.map(s=>{
+   const from=offset;
+   offset+=100*data.counts[s]/counts;
+   return colors[s]+' '+from+'% '+offset+'%';
+ });
+ get('ring').style='background:conic-gradient('+slices.join(',')+')';
+ get('ring').innerHTML='<div>'+counts.toLocaleString('en-GB')+'<small>Customers¹</small></div>';
+ const dot=s=>'<em style="background:'+colors[s]+'"></em>';
+ get('legend').innerHTML=names.map(s=>'<div class="legend"><span>'+dot(s)+s+'</span><b>'+(100*data.counts[s]/counts).toFixed(1)+'%</b></div>').join('');
+ const monthly=selected.map(m=>rows.filter(r=>r.month===m));
+ const values=monthly.map(part=>sum(part,'sales'));
+ const numbers=monthly.map(part=>sum(part,'orders'));
+ function spark(series,color){
+   if(series.length<2)return '';
+   const low=Math.min(...series),range=Math.max(...series)-low||1;
+   const points=series.map((v,j)=>[2+j*96/(series.length-1),26-22*(v-low)/range].join(',')).join(' ');
+   return '<svg class="spark" aria-hidden="true" viewBox="0 0 100 30"><polyline fill="none" stroke="'+color+'" stroke-width="2.7" stroke-linejoin="round" points="'+points+'"/></svg>';
+ }
+ get('cards').innerHTML=[['Gross sales',money(total),values,'white'],['Orders',orders.toLocaleString(),numbers,'#5547d9'],['Average order',orders?money(total/orders):'—',values.map((v,j)=>v/(numbers[j]||1)),'#139d91']].map(([k,v,a,c])=>'<article>'+k+spark(a,c)+'<strong>'+v+'</strong></article>').join('');
+ const high=Math.max(...values);
+ get('peak').textContent=high?'Peak: '+month(selected[values.indexOf(high)])+' · '+money(high):'No sales for this selection';
+ get('chart').innerHTML=values.map((v,j)=>'<div class="col" tabindex="0" aria-label="'+month(selected[j])+' '+money(v)+'" title="'+month(selected[j])+' · '+money(v)+'">'+Intl.NumberFormat('en',{notation:'compact'}).format(v)+'<div class="bar '+(v===high?'peak':'')+'" style="height:'+202*v/Math.max(1,high)+'px"></div>'+month(selected[j]).slice(0,3)+'</div>').join('');
  get('body').innerHTML=names.map(s=>{
  const part=rows.filter(r=>r.segment===s),value=sum(part,'sales'),share=total?100*value/total:0;
- return '<tr><td>'+s+'</td><td>'+data.counts[s]+'</td><td>'+sum(part,'orders')+'</td><td>'+money(value)+'</td><td><i style="width:'+share+'px"></i>'+share.toFixed(1)+'%</td></tr>';
+ return '<tr><td>'+dot(s)+s+'</td><td>'+data.counts[s]+'</td><td>'+sum(part,'orders')+'</td><td>'+money(value)+'</td><td><i style="background:'+colors[s]+';width:'+share+'px"></i>'+share.toFixed(1)+'%</td></tr>';
  }).join('');
 }
 document.querySelectorAll('select').forEach(el=>el.onchange=render);
