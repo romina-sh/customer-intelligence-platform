@@ -1,0 +1,6 @@
+local.html
+*.csv
+*.xlsx
+.env
+__pycache__/
+.venv/

@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer intelligence | Retail</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:4vw;background:#f4f5ef;color:#143931;font:15px Arial,sans-serif}header,section,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font:normal clamp(32px,5vw,58px) Georgia;margin:30px 0 8px;letter-spacing:-1.6px}h2{font-size:18px;margin:0 0 18px}p,small,footer{color:#536961;line-height:1.55}header{font-weight:bold;letter-spacing:2px;font-size:12px;border-bottom:1px solid #ccd7cb;padding-bottom:18px}
+select,button{padding:10px;border:1px solid #ccd7cb;border-radius:8px;background:white;color:inherit;font:inherit}button{background:#154c40;color:white;cursor:pointer}nav{justify-content:flex-start;margin:28px 0 16px}article{padding:22px;background:white;border-radius:14px;border:1px solid #dfe4da;overflow:auto;margin-bottom:16px}section article{flex:1;min-width:175px}section article:first-child{background:#154c40;color:#efffd9}strong{display:block;font:normal 32px Georgia;margin-top:12px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:14px 8px;border-top:1px solid #e4e9e3}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#536961}
+#chart{display:flex;gap:8px;min-width:550px;align-items:end;height:232px}.col{flex:1;text-align:center;font-size:12px}.bar{background:#36846c;margin:8px auto;border-radius:5px 5px 0 0;max-width:65px}.col:hover .bar{background:#dd8735}i{display:inline-block;background:#c1e49a;height:9px;border-radius:5px;margin-right:8px}footer{font-size:13px}
+</style>
+<header>◒ &nbsp; RETAIL ANALYTICS <span id="status"></span></header>
+<h1>Customer intelligence</h1><p id="subtitle"></p>
+<nav><label>From <select id="start"></select></label><label>Through <select id="end"></select></label><label>Segment <select id="group"></select></label><button id="export">Export CSV ↓</button></nav>
+<section id="cards"></section>
+<article><h2>Monthly sales · GBP</h2><div id="chart"></div></article>
+<article><h2>Segment performance</h2><table><thead><tr><th>Segment</th><th>Customers¹</th><th>Orders</th><th>Sales</th><th>Sales share</th></tr></thead><tbody id="body"></tbody></table></article>
+<footer>¹ Customer counts reflect the full snapshot. Filters change orders and sales for these fixed groups. Sales exclude returns. Monthly bars show exact amounts on hover.<details><summary>How are segments assigned?</summary>Over 90 days since last purchase: At risk with 3+ orders, otherwise Dormant. Within 90 days: Champions with 5+ orders and £1,000+ spend, Returning with 2+ orders otherwise, or One order.</details></footer>
+<script>
+const data=__DATA__;
+const get=id=>document.getElementById(id);
+const money=n=>n.toLocaleString('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2});
+const months=[...new Set(data.rows.map(r=>r.month))];
+const options=values=>values.map(v=>'<option>'+v+'</option>').join('');
+get('status').textContent=data.demo?'SYNTHETIC DEMO':'LOCAL DATA';
+get('subtitle').textContent='RFM snapshot · '+data.end+'   /   '+data.excluded+' excluded transaction rows';
+get('start').innerHTML=get('end').innerHTML=options(months);
+get('end').value=months.at(-1);
+get('group').innerHTML=options(['All',...Object.keys(data.counts)]);
+let rows;
+function render(event){
+ if(get('start').value>get('end').value)get(event.target.id==='start'?'end':'start').value=event.target.value;
+ const selected=months.filter(m=>m>=get('start').value&&m<=get('end').value);
+ const names=Object.keys(data.counts).filter(s=>get('group').value==='All'||get('group').value===s);
+ rows=data.rows.filter(r=>selected.includes(r.month)&&names.includes(r.segment));
+ const sum=(arr,key)=>arr.reduce((v,r)=>v+r[key],0);
+ const total=sum(rows,'sales'),orders=sum(rows,'orders');
+ get('cards').innerHTML=[['Gross sales',money(total)],['Orders',orders.toLocaleString()],['Average order',orders?money(total/orders):'—']].map(([k,v])=>'<article>'+k+'<strong>'+v+'</strong></article>').join('');
+ const values=selected.map(m=>sum(rows.filter(r=>r.month===m),'sales'));
+ get('chart').innerHTML=values.map((v,j)=>'<div class="col" title="'+money(v)+'">'+Intl.NumberFormat('en',{notation:'compact'}).format(v)+'<div class="bar" style="height:'+175*v/Math.max(1,...values)+'px"></div>'+selected[j]+'</div>').join('');
+ get('body').innerHTML=names.map(s=>{
+ const part=rows.filter(r=>r.segment===s),value=sum(part,'sales'),share=total?100*value/total:0;
+ return '<tr><td>'+s+'</td><td>'+data.counts[s]+'</td><td>'+sum(part,'orders')+'</td><td>'+money(value)+'</td><td><i style="width:'+share+'px"></i>'+share.toFixed(1)+'%</td></tr>';
+ }).join('');
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=render);
+get('export').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([['month,segment,sales,orders,active_customers',...rows.map(r=>[r.month,r.segment,r.sales.toFixed(2),r.orders,r.active].join(','))].join('\n')],{type:'text/csv'}));
+ link.download='segments.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render();
+</script></html>
