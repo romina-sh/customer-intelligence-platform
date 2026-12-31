@@ -42,3 +42,7 @@ Edit src/template.html or src/build.py and regenerate the demo. Node.js 20+ is o
     python src/build.py
     python -m unittest discover -s tests
     node tests/dashboard.cjs
+
+## Author
+
+Romina Shokouhyniaky
